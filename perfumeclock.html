@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfume</title>
+
+    <style>
+        body {
+            background-color: rgb(185, 202, 217);
+        }
+
+        #img1 {
+            position: relative;
+            z-index: 10;
+        }
+
+        #perfumeLiquid {
+            position: relative;
+            z-index: 5;
+            height: 390px;
+            width: 290px;
+            background-color: rgb(255, 253, 225);
+            top: -1860px;
+            left: 250px;
+            opacity: 80%;
+            transition: top 1s linear;
+        }
+
+        #perfumeback {
+            position: relative;
+            z-index: 1;
+            height: 390px;
+            width: 290px;
+            background-color: rgb(139, 77, 173);
+            top: -2250px;
+            left: 250px;
+            opacity: 40%;
+            transition: top 1s linear;
+        }
+
+        #img2 {
+            position: relative;
+            z-index: 15;
+            top: -1180px;
+            left: 170px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 2s ease-in-out;
+        }
+
+        #img2.show {
+            opacity: 1;
+        }
+
+        #bottleClock {
+            position: absolute;
+            z-index: 20;
+            top: 560px;
+            left: 300px;
+            color: #ffffff;
+            opacity: 0.5;
+            font-family: "fantasy";
+            font-size: 42px;
+            line-height: 1;
+            white-space: nowrap;
+            pointer-events: none;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+        }
+    </style>
+</head>
+<body>
+    <img id="img1" src="unnamed.png" width="750" alt="Perfume bottle">
+    <img id="img2" src="unnamed (1).png" width="800" alt="Decorative image">
+    <div id="bottleClock" aria-live="off"></div>
+
+    <div id="perfumeLiquid"></div>
+    <div id="perfumeback"></div>
+
+    <script>
+
+        function updateClock() {
+            bottleClock.textContent = new Date().toLocaleTimeString([], {
+                hour: "numeric",
+                minute: "2-digit",
+                second: "2-digit"
+            });
+        }
+
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        const image = document.getElementById("img2");
+
+        function showImage() {
+            image.classList.add("show");
+
+            setTimeout(() => {
+                image.classList.remove("show");
+            }, 1000);
+        }
+
+        showImage();                    
+        setInterval(showImage, 60000);
+    </script>
+</body>
+</html>
