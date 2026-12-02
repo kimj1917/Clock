@@ -91,6 +91,12 @@
         setInterval(updateClock, 1000);
 
         const image = document.getElementById("img2");
+        let hours = new Date().getHours() % 12;
+            let liquidHeight = 290 - hours * 24;
+
+            perfumeLiquid.style.height = `${liquidHeight}px`;
+            perfumeLiquid.style.marginTop = `${290 - liquidHeight}px`;
+
 
         function showImage() {
             image.classList.add("show");
